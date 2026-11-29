@@ -8,20 +8,26 @@
   var recipient = form.dataset.recipient;
   var endpoint = form.getAttribute('action');
   if (mode === 'formspree' && !/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint)) return;
+  if (mode === 'formsubmit' && endpoint !== 'https://formsubmit.co/' + recipient) return;
   form.hidden = false;
 
   form.addEventListener('submit', async function (event) {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity()) { event.preventDefault(); return; }
     status.textContent = '';
     var data = new FormData(form);
-    if (String(data.get('_gotcha') || '').trim()) return;
+    if (String(data.get('_gotcha') || data.get('_honey') || '').trim()) { event.preventDefault(); return; }
     var message = String(data.get('message') || '').trim();
     if (!message) {
+      event.preventDefault();
       status.textContent = 'Please write a message before sending.';
       document.getElementById('visitor-body').focus();
       return;
     }
+
+    // Keep FormSubmit's native POST and its spam verification intact.
+    // The service handles confirmation; do not show an unverified success message.
+    if (mode === 'formsubmit') return;
+    event.preventDefault();
 
     if (mode === 'email') {
       var body = [

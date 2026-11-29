@@ -80,8 +80,9 @@ baseurl: "/YifanTang.github.io"
 
 访问统计使用你自己账号中的 Cloudflare Web Analytics，后台报表不放在网站上。GitHub Pages 的 hostname 为 `tangyifan57.github.io`，在后台按路径 `/YifanTang.github.io/` 筛选本站。前往 Cloudflare → Web Analytics → Add a site，添加 hostname 后复制安装代码中的公开 beacon token，填入 `_config.yml` 的 `analytics.cloudflare_token`。这里需要的是安装代码中的 token，不是 API 密钥。没有 token 时不加载统计脚本；只有 Jekyll 生产构建才加载脚本，以免本地预览污染统计。统计从启用之后开始，不会补回历史访问。
 
-首页 Contact 下的留言表单让访客自愿填写姓名、单位、回复邮箱和留言；姓名、单位与邮箱均为可选，留言不会公开展示。表单样式在 `assets/css/yifan.css`，逻辑在 `assets/js/visitor-message.js`。
+首页 Contact 下的留言表单让访客自愿填写姓名、单位、回复邮箱和留言；姓名、单位与邮箱均为可选，留言不会公开展示。FormSubmit 模式无需注册：首次在正式网站提交一条测试留言后，打开中大邮箱收到的激活邮件并点击确认。激活前尚不能确认留言正常投递；激活后的真实测试以收件箱为准。表单样式在 `assets/css/yifan.css`，逻辑在 `assets/js/visitor-message.js`。
 
+- `visitor_messages.mode: formsubmit`（默认）：通过 FormSubmit 发送到 `owner.email`，使用标准 POST 并保留服务的 reCAPTCHA 垃圾信息验证。首次提交会触发收件邮箱激活。访客无需账号，留言不在网站公开展示；服务确认提交后返回 `/message-sent/`。可直接发送邮件作为备用途径。
 - `visitor_messages.mode: email`：打开访客邮件软件中的草稿，需要访客自己点击发送；网站不会声称已经送达。无需额外账号。
 - `visitor_messages.mode: formspree`：在你自己的 Formspree 账号创建表单，收件邮箱设为你的邮箱，完成邮件验证，再把 `https://formspree.io/f/…` 形式的真实 endpoint 填入 `visitor_messages.formspree_endpoint`。在此之前不要启用该模式。访客无需账号，提交只在服务器返回成功后显示成功提示。为表单开启服务提供的垃圾信息过滤，并在后台确认报表及提交内容没有公共分享。首次启用后需要做一次真实投递测试，以你的收件箱和 Formspree 后台记录确认送达。
 - `visitor_messages.enabled: false`：隐藏表单。

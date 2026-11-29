@@ -26,11 +26,11 @@ links:
 # Leave blank until configured; never put an API key here.
 analytics:
   cloudflare_token: ""
-# Formspree accepts private submissions without requiring visitors to sign in.
-# Email mode opens a draft in the visitor's email app instead.
+# FormSubmit delivers private messages to owner.email after one-time email activation.
+# Visitors do not need an account. Email mode opens a draft instead.
 visitor_messages:
   enabled: true
-  mode: email
+  mode: formsubmit
   formspree_endpoint: ""
 timezone: Asia/Shanghai
 future: false
