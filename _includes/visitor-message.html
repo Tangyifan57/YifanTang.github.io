@@ -6,8 +6,9 @@
 {% if site.visitor_messages.mode == 'formspree' and site.visitor_messages.formspree_endpoint != '' %}
 {% assign message_mode = 'formspree' %}
 {% endif %}
-<section class="visitor-message" aria-labelledby="visitor-message-heading">
-  <h3 id="visitor-message-heading">Leave a message</h3>
+<details class="visitor-message" aria-labelledby="visitor-message-heading">
+  <summary id="visitor-message-heading" class="visitor-message-summary">Leave a message</summary>
+  <div class="visitor-message-content">
   <p class="visitor-message-intro">Visiting my website? Feel free to introduce yourself or share a research question. Your message will not be published on this site.</p>
   <form id="visitor-message-form" class="visitor-message-form" data-mode="{{ message_mode }}" data-recipient="{{ site.owner.email | escape }}" {% if message_mode == 'formsubmit' %}action="https://formsubmit.co/{{ site.owner.email | escape }}" method="post"{% elsif message_mode == 'formspree' %}action="{{ site.visitor_messages.formspree_endpoint | escape }}" method="post"{% else %}action="mailto:{{ site.owner.email | escape }}" method="get"{% endif %} aria-describedby="visitor-message-help" hidden>
     <div class="visitor-message-grid">
@@ -43,5 +44,6 @@
   </form>
   <noscript><p>Please email <a href="mailto:{{ site.owner.email | escape }}">{{ site.owner.email }}</a> to leave a private message.</p></noscript>
   <p class="visitor-message-fallback">You can also <a href="mailto:{{ site.owner.email | escape }}">email me directly</a>.</p>
-</section>
+  </div>
+</details>
 {% endif %}

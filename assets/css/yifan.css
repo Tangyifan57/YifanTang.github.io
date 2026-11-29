@@ -1,7 +1,13 @@
 /* Personal overrides. Keep the upstream theme in main.css. */
 :root{--yifan-green:#07563f;--yifan-muted:#52615d}
 .visitor-message{margin:30px 0 0;padding:26px;border:1px solid #dfe7e2;border-radius:8px;background:#f8faf9}
-.visitor-message h3{margin:0 0 12px;font-family:Georgia,serif;font-size:1.6rem;font-weight:400}
+.visitor-message-summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;margin:0;list-style:none;cursor:pointer;font-family:Georgia,serif;font-size:1.6rem;font-weight:400;line-height:1.4;color:var(--yifan-green)}
+.visitor-message-summary::-webkit-details-marker{display:none}
+.visitor-message-summary::after{content:"+";flex-shrink:0;font-family:Arial,sans-serif;font-size:1.5rem;font-weight:400}
+.visitor-message[open]>.visitor-message-summary::after{content:"−"}
+.visitor-message-content{margin-top:16px;padding-top:20px;border-top:1px solid #dfe7e2}
+[data-theme="dark"] .visitor-message-summary{color:#d5e9dd}
+[data-theme="dark"] .visitor-message-content{border-color:#3b4b42}
 .visitor-message .visitor-message-intro{margin:0 0 22px;font-size:1rem;line-height:1.65}
 .visitor-message-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .visitor-message-field{margin-bottom:18px;min-width:0}
