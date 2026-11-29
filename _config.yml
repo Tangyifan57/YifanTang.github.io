@@ -25,7 +25,7 @@ links:
 # Install the public Web Analytics beacon token from your own Cloudflare account.
 # Leave blank until configured; never put an API key here.
 analytics:
-  cloudflare_token: ""
+  cloudflare_token: "6f5b182bdeac441fbef354bd7de4d4a6"
 # FormSubmit delivers private messages to owner.email after one-time email activation.
 # Visitors do not need an account. Email mode opens a draft instead.
 visitor_messages:
